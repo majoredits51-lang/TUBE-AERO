@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" data-v="{{V}}" data-app="{{APP}}" data-theme="{{THEME}}" data-fx="{{FX}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Tube</title>
+<link rel="icon" href="/static/icon.svg?v={{V}}" type="image/svg+xml">
+<link rel="preload" href="/static/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/app.css?v={{V}}">
+<link rel="preconnect" href="https://i.ytimg.com">
+<link rel="preconnect" href="https://yt3.ggpht.com">
+<link rel="prefetch" href="/static/vendor/hls.min.js?v={{V}}" as="script">
+</head>
+<body>
+<div class="fx-bg" id="fx-bg" aria-hidden="true"></div>
+<div class="fx-shade" aria-hidden="true"></div>
+
+<div class="app" id="app">
+  <aside class="side" id="side">
+    <a class="brand" href="/" data-link aria-label="Tube home">
+      <img src="/static/icon.svg?v={{V}}" alt="" width="30" height="30"><span>Tube</span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="/" data-link data-nav="home"><i data-icon="home"></i><span>Home</span></a>
+      <a href="/shorts" data-link data-nav="shorts"><i data-icon="shorts"></i><span>Shorts</span></a>
+      <a href="/playables" data-link data-nav="playables"><i data-icon="game"></i><span>Playables</span></a>
+      <a href="/feed/subscriptions" data-link data-nav="subscriptions"><i data-icon="subs"></i><span>Subscriptions</span></a>
+      <div class="nav-sep"></div>
+      <a href="/feed/history" data-link data-nav="history"><i data-icon="history"></i><span>History</span></a>
+      <a href="/feed/saved" data-link data-nav="saved"><i data-icon="bookmark"></i><span>Saved</span></a>
+      <a href="/downloads" data-link data-nav="downloads"><i data-icon="download"></i><span>Downloads</span><b class="nav-badge" id="dl-badge" hidden></b></a>
+    </nav>
+    <div class="side-subs">
+      <div class="side-h"><span>Channels</span></div>
+      <div class="side-list" id="side-subs"></div>
+    </div>
+    <a class="side-foot" href="/settings" data-link data-nav="settings"><i data-icon="settings"></i><span>Settings</span></a>
+  </aside>
+
+  <header class="top">
+    <div class="hist-btns">
+      <button class="ib" type="button" data-action="back" aria-label="Back"><i data-icon="back"></i></button>
+      <button class="ib" type="button" data-action="forward" aria-label="Forward"><i data-icon="forward"></i></button>
+    </div>
+    <form class="search" id="search" role="search" autocomplete="off">
+      <i data-icon="search" class="search-ico"></i>
+      <input id="q" name="q" type="search" placeholder="Search, or paste a YouTube link" spellcheck="false" aria-label="Search" aria-autocomplete="list" aria-controls="suggest">
+      <kbd class="search-kbd">/</kbd>
+      <div class="suggest" id="suggest" role="listbox" hidden></div>
+    </form>
+    <div class="top-r">
+      <a class="ib dl-ind" href="/downloads" data-link id="dl-ind" aria-label="Downloads" hidden>
+        <svg class="dl-ring" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16" pathLength="100"/><circle class="dl-ring-fg" cx="18" cy="18" r="16" pathLength="100"/></svg>
+        <i data-icon="download"></i>
+      </a>
+      <button class="ib" type="button" data-action="theme" aria-label="Toggle theme"><i data-icon="moon"></i></button>
+    </div>
+  </header>
+
+  <main class="main" id="main" tabindex="-1">
+    <div class="player-host" id="player-host" hidden>
+      <div class="tp" id="tp"></div>
+      <div class="mini-bar">
+        <a class="mini-title" id="mini-title" href="#" data-link></a>
+        <button class="ib sm" type="button" data-action="mini-expand" aria-label="Back to video"><i data-icon="expand"></i></button>
+        <button class="ib sm" type="button" data-action="mini-close" aria-label="Close player"><i data-icon="close"></i></button>
+      </div>
+    </div>
+    <div class="view" id="view"></div>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="pop" id="pop" hidden></div>
+
+<script src="/static/fx/neon-glyphs.js?v={{V}}" defer></script>
+<script src="/static/player.js?v={{V}}" defer></script>
+<script src="/static/app.js?v={{V}}" defer></script>
+</body>
+</html>
