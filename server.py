@@ -32,7 +32,7 @@ STATIC = os.path.join(ROOT, "static")
 HOME = os.environ.get("TUBE_HOME") or os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HOME, "data")
 DESKTOP = os.environ.get("TUBE_DESKTOP") == "1"
-ASSET_V = "13"
+ASSET_V = "14"
 os.makedirs(DATA, exist_ok=True)
 
 DEFAULT_SETTINGS = {"gl": "IN", "downloadDir": "", "videoQuality": "1080", "audioFormat": "m4a",

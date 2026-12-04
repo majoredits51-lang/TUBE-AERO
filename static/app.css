@@ -212,7 +212,7 @@ html[data-fx="off"] .app::before { background: linear-gradient(160deg, var(--gla
 .hover-acts button.on { color: var(--cyan); }
 .meta { display: flex; gap: 10px; padding-top: 10px; }
 .ava { flex: none; width: 36px; height: 36px; border-radius: 50%; overflow: hidden; background: var(--field); }
-.ava img { width: 100%; height: 100%; object-fit: cover; }
+.ava img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .meta-t { min-width: 0; flex: 1; }
 .title { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-weight: 600; font-size: 14.5px; line-height: 1.35; letter-spacing: -.012em; margin: 0 0 4px; }
 .sub { color: var(--muted); font-size: 13px; line-height: 1.45; }
@@ -720,7 +720,8 @@ div.sv-act { cursor: default; }
 .sv-cmts-h .ib { margin-left: auto; }
 .sv-cmts-l { flex: 1; overflow-y: auto; padding: 14px 16px; overscroll-behavior: contain; }
 .sv-cmts-l .cmt { grid-template-columns: 32px minmax(0, 1fr); }
-.sv-cmts-l .cmt .ava img { width: 32px; height: 32px; }
+.sv-cmts-l .cmt .ava { width: 32px; height: 32px; }       /* the circle itself, not just the picture inside it */
+.sv-cmts-l .cmt .ava img { width: 100%; height: 100%; }
 @media (max-width: 1080px) {
   .sv-nav { right: 14px; }
   .sv { --cw: 330px; }
